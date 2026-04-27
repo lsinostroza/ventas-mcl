@@ -1,0 +1,75 @@
+from flask import Flask, app, jsonify
+from flask_cors import CORS
+from dotenv import load_dotenv
+from routes.ventas_route import ventas_bp
+from routes.totalventas_route import totalventas_bp
+from routes.disponibilidad_route import disponibilidad_bp
+from routes.disponibilidadSN_route import disponibilidadSN_bp
+from routes.disponibilidadSP_route import disponibilidadSP_bp
+from routes.categoriaproducto_route import categoriasprod_bp
+from routes.seguimientopedidos_route import seguirpedidos_bp
+from routes.clientes_route import clientes_bp
+from routes.masteritem_route import masteritem_bp
+from routes.itemprecio_route import itemprecio_bp
+from routes.disponibilidadST_route import disponibilidadST_bp
+from routes.documentoxfacturar_route import docsxfacturar_bp
+from routes.tablaventamensual_route import tblventames_bp
+from routes.dondeEstaMiPedido_route import dondestaMiPedido_bp
+from routes.mcc_documentoPDFJPG_route import mcc_documento_bp
+
+# from routes.numeroslpn_route import numeroslpn_bp
+from utils.logger import configurar_logger
+import os
+
+# Cargar variables de entorno
+load_dotenv()
+
+def create_app ():
+
+    app = Flask(__name__)
+    logger = configurar_logger()
+    CORS(app) 
+
+    # Registrar blueprint
+    app.register_blueprint(ventas_bp, url_prefix="/api")
+    app.register_blueprint(totalventas_bp, url_prefix="/api")
+    app.register_blueprint(disponibilidad_bp, url_prefix="/api")
+    app.register_blueprint(disponibilidadSN_bp, url_prefix="/api")
+    app.register_blueprint(disponibilidadSP_bp, url_prefix="/api")
+    app.register_blueprint(disponibilidadST_bp, url_prefix="/api")
+    app.register_blueprint(categoriasprod_bp, url_prefix="/api")
+    app.register_blueprint(seguirpedidos_bp, url_prefix="/api")
+    app.register_blueprint(clientes_bp, url_prefix="/api")
+    app.register_blueprint(masteritem_bp, url_prefix="/api")
+    app.register_blueprint(itemprecio_bp, url_prefix="/api")
+    app.register_blueprint(docsxfacturar_bp, url_prefix="/api")
+    app.register_blueprint(tblventames_bp, url_prefix="/api")
+    app.register_blueprint(dondestaMiPedido_bp, url_prefix="/api")
+    app.register_blueprint(mcc_documento_bp, url_prefix="/api")
+
+
+    @app.route('/')
+    def home():
+        logger.info("Ruta '/' accedida")
+        return 'API Ventas PY MCL SAPB1'
+
+    # Manejo de errores
+    @app.errorhandler(500)
+    def error_500(e):
+        logger.exception("Error 500")
+        return jsonify(error="Error interno del servidor"), 500
+
+    @app.errorhandler(404)
+    def error_404(e):
+        logger.warning("Ruta no encontrada")
+        return jsonify(error="Ruta no encontrada"), 404
+
+    return app    
+
+if __name__ == '__main__':
+    debug = os.getenv("APP_DEBUG", "False") == "True"
+    port = int(os.getenv("APP_PORT", 5002))
+        
+    app.run(host=os.getenv("IP_SERVER"), debug=debug, port=port)
+    
+    

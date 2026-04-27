@@ -1,0 +1,16 @@
+Para una API REST de Python conectada a SAP HANA estructurada por capas, usaremos:
+
+Flask como framework web.
+
+hdbcli para conectarse a SAP HANA.
+
+Blueprints y estructura tipo MVC simplificada.
+
+Carpetas: app/, models/, services/, routes/, config/
+
+instalar:   pip install -r requirements.txt
+
+ejecutar: python app.py
+para servidor: py serverventas.py
+
+

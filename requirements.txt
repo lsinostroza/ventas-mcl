@@ -1,0 +1,12 @@
+flask_cors
+Flask
+CORS
+hdbcli
+pyodbc
+pandas
+openpyxl
+python-dotenv
+waitress
+dotenv
+jsonify
+waitress
