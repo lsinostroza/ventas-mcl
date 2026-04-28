@@ -32,7 +32,7 @@ def get_dondeEstaMiPedido(cardcode, ocompra=None, fechaini=None, fechafin=None):
                         End "EstadoPedido"    
                         , case when ifnull("TransporteInforma",'')='' Then 'No Informado' 
                         	when "TransporteInforma" in ('Inicial','Confirmado','Despacho Troncal','Recepción CD Agencia') Then 'Preparando Ruta' 
-                        	when "TransporteInforma" = 'Anulado' Then 'No Programado' 
+                        	when "TransporteInforma" in ('Anulado','ELIMINADO') Then 'No Informado' 
                         	else "TransporteInforma" end as "TRSINFO" 
                         , TO_VARCHAR(TO_DATE("FechaEntregaTransporte"),'DD-MM-YYYY') as "FechaEntregaTransporte"  
                         , "FechaFactura" 
