@@ -9,7 +9,7 @@ def get_clientes(ejecutivo):
     
     ejecutivo_val = ejecutivo.upper()
     
-    ejecutivos_lista = ["DMILIANI","CGAJARDO","IMIRANDA","RAGUILERA","MMOLINA","CFUENTES","SMARTINEZ","ILOPEZ","JPALMA","CAGUIRRE"]
+    ejecutivos_lista = ["CHERRERA","DMILIANI","CGAJARDO","IMIRANDA","RAGUILERA","MMOLINA","CFUENTES","SMARTINEZ","ILOPEZ","JPALMA","CAGUIRRE"]
 
 
     try:
