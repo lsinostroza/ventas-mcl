@@ -10,3 +10,4 @@ waitress
 dotenv
 jsonify
 waitress
+pyjwt
