@@ -1,4 +1,4 @@
-from flask import Flask, app, jsonify, g
+from flask import Flask, request, jsonify, g
 from flask_cors import CORS
 from dotenv import load_dotenv
 from routes.ventas_route import ventas_bp
@@ -16,6 +16,7 @@ from routes.documentoxfacturar_route import docsxfacturar_bp
 from routes.tablaventamensual_route import tblventames_bp
 from routes.dondeEstaMiPedido_route import dondestaMiPedido_bp
 from routes.mcc_documentoPDFJPG_route import mcc_documento_bp
+from routes.authenticate_route import auth_bp
 
 # from routes.numeroslpn_route import numeroslpn_bp
 from utils.logger import configurar_logger
@@ -29,39 +30,7 @@ from collections import OrderedDict
 load_dotenv()
 
 
-MAX_CACHE_SIZE = 1000  # Tamaño máximo del caché
-
-#configuration
-JWT_SECRET = os.getenv("JWT_SECRET")
-JWT_EXPIRATION_MINUTES = int(os.getenv("JWT_EXPIRATION_MINUTES",15))   
-
-cache_tokens = OrderedDict()
-
-
-def token_valido(token):
-
-    if token.startswith("Bearer "):
-        token = token.split(" ")[1]  # Extraer el token después de "Bearer "
-
-
-    if token in cache_tokens:
-        cache_tokens.move_to_end(token)  # Mover el token al final para marcarlo como recientemente usado
-        return True
-
-    try:
-        jwt.decode(token, JWT_SECRET, algorithms=["HS256"])
-        cache_tokens[token] = True
-        cache_tokens.move_to_end(token)  # Mover el token al final para marcarlo como recientemente usado
-
-        if len(cache_tokens) > MAX_CACHE_SIZE:
-            cache_tokens.popitem(last=False)  # Eliminar el token menos recientemente usado
-        return True
-    
-    except jwt.ExpiredSignatureError:
-        return False
-    except jwt.InvalidTokenError:
-        return False
-
+internal_api_key = os.getenv("API_KEY")
 
 
 def create_app ():
@@ -86,21 +55,26 @@ def create_app ():
     app.register_blueprint(tblventames_bp, url_prefix="/api")
     app.register_blueprint(dondestaMiPedido_bp, url_prefix="/api")
     app.register_blueprint(mcc_documento_bp, url_prefix="/api")
-
+    app.register_blueprint(auth_bp, url_prefix="/api")
 
     @app.before_request
-    def verificar_token():
-        if app.debug:
-            return  # No verificar token en modo debug
+    def validar_acceso_interno():
 
-        if request.path.startswith('/api'):
-            token = request.headers.get('Authorization')
+        if request.path == '/api/codesing':
+            return None
             
-            if not token or not token_valido(token):
-                logger.warning(f"Acceso denegado: {request.remote_addr}")
-                return jsonify({"error": "Token inválido o ausente"}), 401
-
-
+        token = request.headers.get('X-API-KEY')
+        
+        try:
+            # Validar token (puedes usar tu SECRET_KEY desde app.config)
+            if not token or token != internal_api_key:
+                logger.warning(f"Intento de acceso no autorizado desde IP: {request.remote_addr}")
+                return jsonify({"error": "Acceso no autorizado: Token invalido o ausente"}), 401
+            
+        except Exception as e:
+            return jsonify({"error": "Acceso no autorizado: Token invalido o expirado"}), 401
+            
+        
     @app.route('/')
 
     #def index():
@@ -126,7 +100,12 @@ def create_app ():
 if __name__ == '__main__':
     debug = os.getenv("APP_DEBUG", "False") == "True"
     port = int(os.getenv("APP_PORT", 5002))
-        
-    app.run(host=os.getenv("IP_SERVER"), debug=debug, port=port)
+    #app.run(host=os.getenv("IP_SERVER"), debug=debug, port=port)
+    #host = os.getenv('IP_SERVER') or '127.0.0.1'
+    host = os.getenv('0.0.0.0') or '172.16.129.7'
+    
+    app = create_app()
+    app.run(host=host, debug=debug, port=port)
+
     
     

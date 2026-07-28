@@ -20,7 +20,7 @@ def listar_disponibilidad(tipoprod):
         # Parámetro adicional tuyo
         catprod = request.args.get("categoria")
 
-        # 🔹 Total de registros sin filtros (para recordsTotal)
+        # Total de registros sin filtros (para recordsTotal)
         total_records = contar_disponibilidad(tipoprod, catprod)
 
         if search_value:

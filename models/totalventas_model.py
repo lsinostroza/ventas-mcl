@@ -1,6 +1,6 @@
 class TotalVentas:
-    def __init__(self, Ejecutivo,Cantidad,Neto,CostoNeto,ACCESORIOS,LXT,LXTOPE,BIRUMEN,XGT
-                 ,Mensual,MAccesorios,MLXT,MLXTOPE,MBirumen,MXGT,Cumpl1,Cumpl2,Cumpl3,Cumpl4,Cumpl5,Cumpl6 ):
+    def __init__(self, Ejecutivo,Cantidad,Neto,CostoNeto,ACCESORIOS,LXT,BIRUMEN,LXTOPE,XGT
+                 ,Mensual,MAccesorios,MLXT,MBirumen,MLXTOPE,MXGT,Cumpl1,Cumpl2,Cumpl3,Cumpl5,Cumpl4,Cumpl6 ):
             
             self.Ejecutivo = Ejecutivo
             self.Cantidad = Cantidad
@@ -8,20 +8,20 @@ class TotalVentas:
             self.CostoNeto = CostoNeto
             self.ACCESORIOS = ACCESORIOS
             self.LXT = LXT
-            self.LXTOPE = LXTOPE
             self.BIRUMEN = BIRUMEN
+            self.LXTOPE = LXTOPE
             self.XGT = XGT
             self.Mensual = Mensual
             self.MAccesorios = MAccesorios
             self.MLXT = MLXT
-            self.MLXTOPE = MLXTOPE
             self.MBirumen = MBirumen
+            self.MLXTOPE = MLXTOPE
             self.MXGT = MXGT
             self.Cumpl1 = Cumpl1
             self.Cumpl2 = Cumpl2
             self.Cumpl3 = Cumpl3
-            self.Cumpl4 = Cumpl4
             self.Cumpl5 = Cumpl5
+            self.Cumpl4 = Cumpl4
             self.Cumpl6 = Cumpl6
 
     def to_dict(self):
@@ -32,20 +32,20 @@ class TotalVentas:
             "CostoNeto" : self.CostoNeto,
             "ACCESORIOS" : self.ACCESORIOS,
             "LXT" : self.LXT,
-            "LXTOPE" : self.LXTOPE,
             "BIRUMEN" : self.BIRUMEN,
+            "LXTOPE" : self.LXTOPE,
             "XGT" : self.XGT,
             "Mensual" : self.Mensual,
             "MAccesorios" : self.MAccesorios,
             "MLXT" : self.MLXT,
-            "MLXTOPE" : self.MLXTOPE,
             "MBirumen" : self.MBirumen,
+            "MLXTOPE" : self.MLXTOPE,
             "MXGT" : self.MXGT,
             "Cumpl1" : self.Cumpl1,
             "Cumpl2" : self.Cumpl2,
             "Cumpl3" : self.Cumpl3,
-            "Cumpl4" : self.Cumpl4,
             "Cumpl5" : self.Cumpl5,
+            "Cumpl4" : self.Cumpl4,
             "Cumpl6" : self.Cumpl6
 
         }
