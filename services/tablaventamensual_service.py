@@ -10,13 +10,13 @@ def get_tablaventamensual(mes=None, ano=None):
         if mes and ano:
 
             query = """ Select distinct v.Ejecutivo, sum(v.Cantidad) as 'Cantidad', sum(v.Neto) as 'Neto', sum(v.CostoNeto) as 'CostoNeto', sum(v.ACCESORIOS) as 'ACCESORIOS'
-                , sum(v.LXT) as 'LXT', sum(v.BIRUMEN) as 'BIRUMEN', sum(v.LXTOPE) as 'LXTOPE', sum(v.XGT) as 'XGT'
-                , m.Mensual, m.Accesorios as 'MAccesorios', m.Lithium as 'MLXT', m.Birumen as 'MBirumen', m.LithiumOPE as 'MLXTOPE', m.XGT as 'MXGT' 
+                , sum(v.LXT) as 'LXT', sum(v.LXTOPE) as 'LXTOPE', sum(v.BIRUMEN) as 'BIRUMEN', sum(v.XGT) as 'XGT'
+                , m.Mensual, m.Accesorios as 'MAccesorios', m.Lithium as 'MLXT', m.LithiumOPE as 'MLXTOPE', m.Birumen as 'MBirumen', m.XGT as 'MXGT' 
                 , case when sum(v.Neto)=0 or m.mensual=0 then 0 else round((sum(v.Neto)/m.mensual) * 100,2) end as 'Cumpl1'
                 , case when sum(v.accesorios)=0 or m.accesorios=0 then 0 else round((sum(v.accesorios)/m.accesorios) * 100,2)  end as 'Cumpl2'
                 , case when sum(v.lxt)=0 or m.lithium=0 then 0 else round((sum(v.LXT)/m.Lithium) * 100,2)  end as 'Cumpl3'
-                , case when sum(v.birumen)=0 or m.birumen=0 then 0 else round((sum(v.birumen)/m.birumen) * 100,2)  end as 'Cumpl5'
                 , case when sum(v.lxtope)=0 or m.lithiumope=0 then 0 else round((sum(v.LXTOPE)/m.LithiumOPE)* 100,2)  end as 'Cumpl4'
+                , case when sum(v.birumen)=0 or m.birumen=0 then 0 else round((sum(v.birumen)/m.birumen) * 100,2)  end as 'Cumpl5'
                 , case when sum(v.xgt)=0 or m.xgt=0 then 0 else round((sum(v.xgt)/m.xgt) * 100,2)   end as 'Cumpl6'
                 , d.Mensual as 'DMensual', d.Accesorios as 'DAccesorios', d.LXT as 'DLXT', d.Birumen as 'DBirumen', d.LXTOPE as 'DLXTOPE', d.XGT as 'DXGT'
                 from SAP.dbo.v_VentasEjecutivo v 
@@ -32,13 +32,13 @@ def get_tablaventamensual(mes=None, ano=None):
         else:
 
             query = """ Select distinct v.Ejecutivo, sum(v.Cantidad) as 'Cantidad', sum(v.Neto) as 'Neto', sum(v.CostoNeto) as 'CostoNeto', sum(v.ACCESORIOS) as 'ACCESORIOS'
-                , sum(v.LXT) as 'LXT', sum(v.BIRUMEN) as 'BIRUMEN', sum(v.LXTOPE) as 'LXTOPE', sum(v.XGT) as 'XGT'
-                , m.Mensual, m.Accesorios as 'MAccesorios', m.Lithium as 'MLXT', m.Birumen as 'MBirumen', m.LithiumOPE as 'MLXTOPE', m.XGT as 'MXGT' 
+                , sum(v.LXT) as 'LXT', sum(v.LXTOPE) as 'LXTOPE', sum(v.BIRUMEN) as 'BIRUMEN', sum(v.XGT) as 'XGT'
+                , m.Mensual, m.Accesorios as 'MAccesorios', m.Lithium as 'MLXT', m.LithiumOPE as 'MLXTOPE', m.Birumen as 'MBirumen', m.XGT as 'MXGT' 
                 , case when sum(v.Neto)=0 or m.mensual=0 then 0 else round((sum(v.Neto)/m.mensual) * 100,2) end as 'Cumpl1'
                 , case when sum(v.accesorios)=0 or m.accesorios=0 then 0 else round((sum(v.accesorios)/m.accesorios) * 100,2)  end as 'Cumpl2'
                 , case when sum(v.lxt)=0 or m.lithium=0 then 0 else round((sum(v.LXT)/m.Lithium) * 100,2)  end as 'Cumpl3'
-                , case when sum(v.birumen)=0 or m.birumen=0 then 0 else round((sum(v.birumen)/m.birumen) * 100,2)  end as 'Cumpl5'
                 , case when sum(v.lxtope)=0 or m.lithiumope=0 then 0 else round((sum(v.LXTOPE)/m.LithiumOPE)* 100,2)  end as 'Cumpl4'
+                , case when sum(v.birumen)=0 or m.birumen=0 then 0 else round((sum(v.birumen)/m.birumen) * 100,2)  end as 'Cumpl5'
                 , case when sum(v.xgt)=0 or m.xgt=0 then 0 else round((sum(v.xgt)/m.xgt) * 100,2)   end as 'Cumpl6'
                 , d.Mensual as 'DMensual', d.Accesorios as 'DAccesorios', d.LXT as 'DLXT', d.Birumen as 'DBirumen', d.LXTOPE as 'DLXTOPE', d.XGT as 'DXGT'
                 from SAP.dbo.v_VentasEjecutivo v 
