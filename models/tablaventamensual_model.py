@@ -2,7 +2,7 @@ class TablaVentaMensual:
     def __init__(self, Ejecutivo,Cantidad,Neto,CostoNeto,ACCESORIOS,LXT,BIRUMEN,LXTOPE,XGT
                  ,Mensual,MAccesorios,MLXT,MBirumen,MLXTOPE,MXGT
                  ,Cumpl1,Cumpl2,Cumpl3,Cumpl5,Cumpl4,Cumpl6
-                 ,DMensual,DAccesorios,DLXT,DBirumen,DLXTOPE,DXGT ):
+                 ,DMensual,DAccesorios,DLXT,DBirumen,DLXTOPE,DXGT, Llaves, MLlaves, Cumpl7):
             
             self.Ejecutivo = Ejecutivo
             self.Cantidad = Cantidad
@@ -31,6 +31,9 @@ class TablaVentaMensual:
             self.DBirumen = DBirumen
             self.DLXTOPE = DLXTOPE
             self.DXGT = DXGT
+            self.Llaves = Llaves
+            self.MLlaves = MLlaves
+            self.Cumpl7 = Cumpl7
 
     def to_dict(self):
         return {
@@ -60,7 +63,10 @@ class TablaVentaMensual:
             "DLXT" : self.DLXT,
             "DBirumen" : self.DBirumen,
             "DLXTOPE" : self.DLXTOPE,
-            "DXGT" : self.DXGT
+            "DXGT" : self.DXGT,
+            "Llaves" : self.Llaves,
+            "MLlaves" : self.MLlaves,
+            "Cumpl7" : self.Cumpl7
         }
 
 

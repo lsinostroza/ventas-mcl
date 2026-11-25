@@ -19,11 +19,12 @@ def get_tablaventamensual(mes=None, ano=None):
                 , case when sum(v.birumen)=0 or m.birumen=0 then 0 else round((sum(v.birumen)/m.birumen) * 100,2)  end as 'Cumpl5'
                 , case when sum(v.xgt)=0 or m.xgt=0 then 0 else round((sum(v.xgt)/m.xgt) * 100,2)   end as 'Cumpl6'
                 , d.Mensual as 'DMensual', d.Accesorios as 'DAccesorios', d.LXT as 'DLXT', d.Birumen as 'DBirumen', d.LXTOPE as 'DLXTOPE', d.XGT as 'DXGT'
+                , sum(v.Llaves) as 'Llaves', m.LlavesImpacto as 'MLlavesImpacto', case when sum(v.llaves)=0 or m.LlavesImpacto=0 then 0 else round((sum(v.Llaves)/m.LlavesImpacto) * 100,2)   end as 'Cumpl7'
                 from SAP.dbo.v_VentasEjecutivo v 
                 LEFT JOIN SAP.dbo.MetaMensualSAP m on v.ejecutivo=m.ejecutivo and m.Mes = ? and m.Ano = ? 
                 LEFT JOIN SAP.dbo.DocumentoxFacturar d on d.Ejecutivo=v.Ejecutivo and d.Mes= ? and d.Ano = ? 
                 Where month(v.Fecha) = ? and year(v.Fecha) = ? 
-                Group By v.Ejecutivo, m.Mensual, m.Accesorios, m.Lithium, m.LithiumOPE, m.Birumen, m.XGT 
+                Group By v.Ejecutivo, m.Mensual, m.Accesorios, m.Lithium, m.LithiumOPE, m.Birumen, m.XGT, m.LlavesImpacto 
                 , d.Mensual, d.Accesorios, d.LXT, d.LXTOPE, d.Birumen, d.XGT 
                 """
         
@@ -41,11 +42,12 @@ def get_tablaventamensual(mes=None, ano=None):
                 , case when sum(v.birumen)=0 or m.birumen=0 then 0 else round((sum(v.birumen)/m.birumen) * 100,2)  end as 'Cumpl5'
                 , case when sum(v.xgt)=0 or m.xgt=0 then 0 else round((sum(v.xgt)/m.xgt) * 100,2)   end as 'Cumpl6'
                 , d.Mensual as 'DMensual', d.Accesorios as 'DAccesorios', d.LXT as 'DLXT', d.Birumen as 'DBirumen', d.LXTOPE as 'DLXTOPE', d.XGT as 'DXGT'
+                , sum(v.Llaves) as 'Llaves', m.LlavesImpacto as 'MLlavesImpacto', case when sum(v.llaves)=0 or m.LlavesImpacto=0 then 0 else round((sum(v.Llaves)/m.LlavesImpacto) * 100,2)   end as 'Cumpl7'
                 from SAP.dbo.v_VentasEjecutivo v 
                 LEFT JOIN SAP.dbo.MetaMensualSAP m on v.ejecutivo=m.ejecutivo and m.Mes = month(getdate()) and m.Ano = year(getdate()) 
                 LEFT JOIN SAP.dbo.DocumentoxFacturar d on d.Ejecutivo=v.Ejecutivo and d.Mes= month(getdate()) and d.Ano = year(getdate()) 
                 Where month(v.Fecha) = month(getdate()) and year(v.Fecha) = year(getdate()) 
-                Group By v.Ejecutivo, m.Mensual, m.Accesorios, m.Lithium, m.LithiumOPE, m.Birumen, m.XGT 
+                Group By v.Ejecutivo, m.Mensual, m.Accesorios, m.Lithium, m.LithiumOPE, m.Birumen, m.XGT, m.LlavesImpacto 
                 , d.Mensual, d.Accesorios, d.LXT, d.LXTOPE, d.Birumen, d.XGT 
                 """
             

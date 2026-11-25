@@ -1,6 +1,7 @@
 class TotalVentas:
     def __init__(self, Ejecutivo,Cantidad,Neto,CostoNeto,ACCESORIOS,LXT,LXTOPE,BIRUMEN,XGT
-                 ,Mensual,MAccesorios,MLXT,MLXTOPE,MBirumen,MXGT,Cumpl1,Cumpl2,Cumpl3,Cumpl4,Cumpl5,Cumpl6 ):
+                 ,Mensual,MAccesorios,MLXT,MLXTOPE,MBirumen,MXGT,Cumpl1,Cumpl2,Cumpl3,Cumpl4,Cumpl5,Cumpl6
+                 , Llaves, MLlaves, Cumpl7):
             
             self.Ejecutivo = Ejecutivo
             self.Cantidad = Cantidad
@@ -23,6 +24,9 @@ class TotalVentas:
             self.Cumpl4 = Cumpl4
             self.Cumpl5 = Cumpl5
             self.Cumpl6 = Cumpl6
+            self.Llaves = Llaves
+            self.MLlaves = MLlaves
+            self.Cumpl7 = Cumpl7
 
     def to_dict(self):
         return {
@@ -46,7 +50,10 @@ class TotalVentas:
             "Cumpl3" : self.Cumpl3,
             "Cumpl4" : self.Cumpl4,
             "Cumpl5" : self.Cumpl5,
-            "Cumpl6" : self.Cumpl6
+            "Cumpl6" : self.Cumpl6,
+            "Llaves" : self.Llaves,
+            "MLlaves" : self.MLlaves,
+            "Cumpl7" : self.Cumpl7
 
         }
 

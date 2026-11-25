@@ -1,6 +1,6 @@
 class DondeEstaMiPedido:
     def __init__(self, Oferta,OC_Oferta,FechaOferta,CardCode,Nombre,CardName,TipoDocumento,OrdenVenta,OCompra
-	,FechaOrden,Cobranzas,Tesoreria,FechaAutoriza,EstatusPicking,NumEntrega,CANCELED,FechaEntrega,FolioGUIA,
+	,FechaOrden,Cobranzas,Tesoreria,FechaAutoriza,EstatusPicking,NumEntrega,CANCELED,FechaEntrega,Guias,
     U_PGX_VAS,U_GeneraDTE,FolioFactura,EstadoPedido, TrsInfo, FechaEntregaTransporte, FechaFactura, FolioPicking,
     URLGuia, URLFactura, URLTransporte):
                 
@@ -21,7 +21,7 @@ class DondeEstaMiPedido:
             self.NumEntrega = NumEntrega
             self.CANCELED = CANCELED
             self.FechaEntrega = FechaEntrega
-            self.FolioGUIA = FolioGUIA
+            self.Guias = Guias
             self.U_PGX_VAS = U_PGX_VAS
             self.U_GeneraDTE = U_GeneraDTE
             self.FolioFactura = FolioFactura
@@ -53,7 +53,7 @@ class DondeEstaMiPedido:
             "NumEntrega" : self.NumEntrega,
             "CANCELED" : self.CANCELED,
             "FechaEntrega" : self.FechaEntrega,
-            "FolioGUIA" : self.FolioGUIA,
+            "Guias" : self.Guias,
             "VAS" : self.U_PGX_VAS,
             "GeneraDTE" : self.U_GeneraDTE,
             "FolioFactura" : self.FolioFactura,

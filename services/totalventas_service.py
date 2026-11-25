@@ -20,11 +20,12 @@ def get_totalventas(ejecutivo, mes=None, ano=None):
                 , case when sum(v.lxtope)=0 or m.lithiumope=0 then 0 else round((sum(v.LXTOPE)/m.LithiumOPE)* 100,2)  end as 'Cumpl4'
                 , case when sum(v.birumen)=0 or m.birumen=0 then 0 else round((sum(v.birumen)/m.birumen) * 100,2)  end as 'Cumpl5'
                 , case when sum(v.xgt)=0 or m.xgt=0 then 0 else round((sum(v.xgt)/m.xgt) * 100,2)   end as 'Cumpl6'
+                , sum(v.Llaves) as 'Llaves', m.LlavesImpacto as 'MLlavesImpacto', case when sum(v.llaves)=0 or m.LlavesImpacto=0 then 0 else round((sum(v.Llaves)/m.LlavesImpacto) * 100,2)   end as 'Cumpl7' 
                 from SAP.dbo.v_VentasEjecutivo v
                 LEFT JOIN SAP.dbo.MetaMensualSAP m on v.ejecutivo=m.ejecutivo and m.Mes = ? and m.Ano = ? 
                 Where v.Ejecutivo = ? 
                 and month(v.Fecha) = ? and year(v.Fecha) = ? 
-                Group By v.Ejecutivo, m.Mensual, m.Accesorios, m.Lithium, m.LithiumOPE, m.Birumen, m.XGT """
+                Group By v.Ejecutivo, m.Mensual, m.Accesorios, m.Lithium, m.LithiumOPE, m.Birumen, m.XGT, m.LlavesImpacto """
         
             cursor.execute(query, (mes, ano, ejecutivo, mes, ano))
 
@@ -39,13 +40,14 @@ def get_totalventas(ejecutivo, mes=None, ano=None):
                 , case when sum(v.lxtope)=0 or m.lithiumope=0 then 0 else round((sum(v.LXTOPE)/m.LithiumOPE)* 100,2)  end as 'Cumpl4'
                 , case when sum(v.birumen)=0 or m.birumen=0 then 0 else round((sum(v.birumen)/m.birumen) * 100,2)  end as 'Cumpl5'
                 , case when sum(v.xgt)=0 or m.xgt=0 then 0 else round((sum(v.xgt)/m.xgt) * 100,2)   end as 'Cumpl6'
+                , sum(v.Llaves) as 'Llaves', m.LlavesImpacto as 'MLlavesImpacto', case when sum(v.llaves)=0 or m.LlavesImpacto=0 then 0 else round((sum(v.Llaves)/m.LlavesImpacto) * 100,2)   end as 'Cumpl7' 
                 from SAP.dbo.v_VentasEjecutivo v
                 LEFT JOIN SAP.dbo.MetaMensualSAP m on v.ejecutivo=m.ejecutivo and m.Mes=month(getdate()) and m.Ano=year(getdate())
                 Where 
                 v.Fecha>=DATEADD(mm,DATEDIFF(mm,0,cast(GETDATE() as datetime)),0) 
                 and v.Fecha<=cast(getdate() as datetime) 
                 and v.Ejecutivo = ? 
-                Group By v.Ejecutivo, m.Mensual, m.Accesorios, m.Lithium, m.LithiumOPE, m.Birumen, m.XGT """
+                Group By v.Ejecutivo, m.Mensual, m.Accesorios, m.Lithium, m.LithiumOPE, m.Birumen, m.XGT, m.LlavesImpacto """
             
             cursor.execute(query, (ejecutivo))
 

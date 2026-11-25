@@ -1,5 +1,5 @@
 class Ventas:
-    def __init__(self, Entidad,Nombre,CategoriaCliente,Ejecutivo,Cantidad,Neto,CostoNeto,ACCESORIOS,LXT,LXTOPE,BIRUMEN,XGT ):
+    def __init__(self, Entidad,Nombre,CategoriaCliente,Ejecutivo,Cantidad,Neto,CostoNeto,ACCESORIOS,LXT,LXTOPE,BIRUMEN,XGT,Llaves ):
             
             self.Entidad = Entidad
             self.Nombre = Nombre
@@ -13,6 +13,7 @@ class Ventas:
             self.LXTOPE = LXTOPE
             self.BIRUMEN = BIRUMEN
             self.XGT = XGT
+            self.Llaves = Llaves
 
     def to_dict(self):
         return {
@@ -27,7 +28,8 @@ class Ventas:
             "LXT" : self.LXT,
             "LXTOPE" : self.LXTOPE,
             "BIRUMEN" : self.BIRUMEN,
-            "XGT" : self.XGT
+            "XGT" : self.XGT,
+            "Llaves" : self.Llaves
 
         }
 

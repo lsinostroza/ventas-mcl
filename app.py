@@ -57,28 +57,28 @@ def create_app ():
     app.register_blueprint(mcc_documento_bp, url_prefix="/api")
     app.register_blueprint(auth_bp, url_prefix="/api")
 
-    @app.before_request
-    def validar_acceso_interno():
+    # @app.before_request
+    # def validar_acceso_interno():
 
-        if request.path == '/api/codesing':
-            return None
+        # if request.path == '/api/codesing':
+        #     return None
             
-        token = request.headers.get('X-API-KEY')
+        # token = request.headers.get('X-API-KEY')
         
-        try:
-            # Validar token (puedes usar tu SECRET_KEY desde app.config)
-            if not token or token != internal_api_key:
-                logger.warning(f"Intento de acceso no autorizado desde IP: {request.remote_addr}")
-                return jsonify({"error": "Acceso no autorizado: Token invalido o ausente"}), 401
+        # try:
+        #     # Validar token (puedes usar tu SECRET_KEY desde app.config)
+        #     if not token or token != internal_api_key:
+        #         logger.warning(f"Intento de acceso no autorizado desde IP: {request.remote_addr}")
+        #         return jsonify({"error": "Acceso no autorizado: Token invalido o ausente"}), 401
             
-        except Exception as e:
-            return jsonify({"error": "Acceso no autorizado: Token invalido o expirado"}), 401
+        # except Exception as e:
+        #     return jsonify({"error": "Acceso no autorizado: Token invalido o expirado"}), 401
             
         
     @app.route('/')
 
-    #def index():
-    #    return jsonify({"status": "API Activa"})
+    def index():
+       return jsonify({"status": "API Activa"})
 
     def home():
         logger.info("Ruta '/' accedida")
@@ -102,7 +102,7 @@ if __name__ == '__main__':
     port = int(os.getenv("APP_PORT", 5002))
     #app.run(host=os.getenv("IP_SERVER"), debug=debug, port=port)
     #host = os.getenv('IP_SERVER') or '127.0.0.1'
-    host = os.getenv('0.0.0.0') or '172.16.129.7'
+    host = 'localhost'
     
     app = create_app()
     app.run(host=host, debug=debug, port=port)
