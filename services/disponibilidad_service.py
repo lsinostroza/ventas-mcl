@@ -34,7 +34,7 @@ def contar_disponibilidad(tipoprod, catprod=None):
 
 
 def get_disponibilidad(tipoprod, catprod=None, start=0, length=10):
-    """Obtiene registros paginados usando ROW_NUMBER() (SQL Server 2008)."""
+    
     try:
         conn = get_connectionSQL()
         cursor = conn.cursor()
