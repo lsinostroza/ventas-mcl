@@ -137,8 +137,8 @@ def create_app ():
         
     @app.route('/')
 
-    def index():
-       return jsonify({"status": "API Activa"})
+    # def index():
+    #    return jsonify({"status": "API Activa"})
 
     def home():
         logger.info("Ruta '/' accedida")
